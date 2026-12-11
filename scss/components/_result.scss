@@ -1,0 +1,267 @@
+@use '../abstract/main' as abs;
+
+// ========================================
+// Ergebnis-Seiten: Game over, Gewinner, Unentschieden
+// ========================================
+
+.result {
+    position: relative;
+    overflow: hidden;
+    gap: 64px;
+    padding: 48px 24px;
+    background: var(--result-bg);
+    color: var(--result-text);
+    text-align: center;
+    @include abs.flex-center(column);
+
+    &--game-over {
+        gap: 104px;
+        background: var(--gameover-bg);
+    }
+
+    &__headline {
+        color: var(--result-headline);
+        font-family: var(--font);
+        font-weight: 900;
+        font-size: clamp(56px, 9vw, 124px);
+        line-height: 1;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        animation: result-in 0.6s ease-out;
+    }
+
+    &__final-score {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        animation: result-in 0.6s ease-out 0.3s backwards;
+    }
+
+    &__final-title {
+        font-weight: 700;
+        font-size: abs.px-to-rem(28);
+        letter-spacing: 0.07em;
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        animation: result-in 0.6s ease-out;
+    }
+
+    &__subline {
+        font-size: abs.px-to-rem(32);
+    }
+
+    &__name {
+        font-weight: 700;
+        font-size: clamp(40px, 5vw, 64px);
+        letter-spacing: 0.04em;
+        text-transform: var(--result-name-transform);
+
+        &--blue {
+            color: var(--blue);
+        }
+
+        &--orange {
+            color: var(--orange);
+        }
+    }
+
+    // ---------- Bilder: Figur, Pokal, Waage ----------
+
+    &__visual {
+        display: inline-flex;
+        animation: result-pop 0.6s ease-out 0.2s backwards;
+    }
+
+    &__pawn,
+    &__scale {
+        display: block;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: contain;
+    }
+
+    &__pawn {
+        width: 200px;
+        height: 250px;
+        mask-image: url('/img/pawn.png');
+
+        &--blue {
+            background: var(--blue);
+        }
+
+        &--orange {
+            background: var(--orange);
+        }
+    }
+
+    &__scale {
+        width: 340px;
+        height: 272px;
+        max-width: 80vw;
+        background: var(--result-headline);
+        mask-image: url('/img/scale.png');
+    }
+
+    &__trophy {
+        width: 288px;
+        max-width: 70vw;
+        filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.25));
+        animation: result-pop 0.6s ease-out 0.2s backwards;
+    }
+
+    &__confetti {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 200px;
+        background-image: url('/img/confetti.png');
+        background-repeat: repeat-x;
+        background-position: center top;
+        background-size: auto 100%;
+        animation: confetti-fall 1.2s ease-out;
+        pointer-events: none;
+    }
+}
+
+// ========================================
+// Code vibes
+// ========================================
+
+.theme-code-vibes {
+    &.result--game-over {
+        gap: 124px;
+    }
+
+    .result__headline {
+        font-weight: 700;
+        letter-spacing: 0;
+        text-shadow: -7px 0 8px rgba(77, 213, 188, 0.5);
+    }
+
+    &.result--game-over .result__headline {
+        text-transform: none;
+    }
+
+    .result__subline {
+        font-size: abs.px-to-rem(40);
+    }
+
+    .result__final-title {
+        font-weight: 400;
+        font-size: abs.px-to-rem(26);
+        letter-spacing: 0;
+    }
+
+    .result__final-score .score {
+        gap: 32px;
+    }
+
+    .result__name--blue {
+        color: #2bb1ff;
+    }
+
+    .result__name--orange {
+        color: #f58e39;
+    }
+}
+
+// ========================================
+// Gaming
+// ========================================
+
+.theme-gaming {
+    .result__text {
+        gap: 8px;
+    }
+
+    .result__name--blue {
+        color: #2bb1ff;
+    }
+}
+
+// ========================================
+// DA Projects
+// ========================================
+
+.theme-da-projects {
+    .result__headline {
+        font-weight: 800;
+        letter-spacing: 0;
+    }
+
+    .result__name {
+        color: abs.c(white);
+    }
+
+    .result__visual {
+        filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);
+    }
+}
+
+// ========================================
+// Foods
+// ========================================
+
+.theme-foods {
+    &.result--game-over {
+        --result-headline: #ffffff;
+        --result-text: #ffffff;
+    }
+
+    .result__headline {
+        font-weight: 400;
+        letter-spacing: 0.02em;
+    }
+
+    .result__name {
+        color: var(--result-text);
+        font-weight: 400;
+    }
+
+    .result__visual {
+        padding: 24px;
+        background: #f6e3d2;
+        box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .result__pawn {
+        width: 140px;
+        height: 175px;
+    }
+
+    .result__scale {
+        width: 200px;
+        height: 160px;
+    }
+}
+
+// ========================================
+// Animationen
+// ========================================
+
+@keyframes result-in {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+}
+
+@keyframes result-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+@keyframes confetti-fall {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}

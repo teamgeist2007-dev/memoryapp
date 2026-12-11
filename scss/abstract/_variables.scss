@@ -1,0 +1,272 @@
+@use 'sass:math';
+
+// ========================================
+// Breakpoints für Media Queries
+// ========================================
+
+$breakpoints: (
+    zero: 0px,
+    sm: 480px,
+    md: 768px,
+    lg: 1024px,
+    xl: 1280px,
+    xxl: 1920px
+);
+
+// ========================================
+// Abstände
+// ========================================
+
+$sizes: (
+    s: 8px,
+    m: 16px,
+    l: 24px
+);
+
+// ========================================
+// Grundfarben (Start- und Settings-Seite)
+// ========================================
+
+$colors: (
+    dark: #303131,
+    white: #ffffff,
+    yellow: #f0ea6e,
+    light-grey: #f6f6f6,
+    grey: #6b6b6b,
+    disabled-bg: #e2e2e2,
+    disabled-text: #a6a6a6,
+    pink: #e91e8c,
+    turquoise: #4dd5bc,
+    board-blue: #1e40d8
+);
+
+// ========================================
+// Schriften
+// ========================================
+
+$fonts: (
+    headline: ('Red Rose', sans-serif),
+    text: ('Almarai', sans-serif),
+    ui: ('Figtree', sans-serif)
+);
+
+// ========================================
+// Theme-Werte: werden zu CSS-Variablen (--name)
+// ========================================
+
+$themes: (
+    code-vibes: (
+        card-gap-24: 6px,
+        card-gap-36: 6px,
+        content-top-16: 40px,
+        content-gap-36: 54px,
+        card-shadow: 0 4px 8px rgba(0, 0, 0, 0.25),
+        motif-w: 58%,
+        motif-h: 58%,
+        header-height: 62px,
+        content-width: 1217px,
+        bg: #303131,
+        font: ('Red Rose', sans-serif),
+        text: #ffffff,
+        accent: #4dd5bc,
+        "blue": #2bb1ff,
+        "orange": #f58e39,
+        card-back: linear-gradient(135deg, #4dd5bc, #286f62),
+        card-front: #eef6f4,
+        card-radius: 0,
+        card-ratio: 1,
+        card-icon: rgba(255, 255, 255, 0.3),
+        header-bg: transparent,
+        header-radius: 0,
+        header-padding: 0,
+        score-bg: rgba(134, 233, 214, 0.2),
+        score-radius: 0,
+        exit-bg: rgba(134, 233, 214, 0.2),
+        exit-border: 1px solid #4dd5bc,
+        exit-radius: 0,
+        exit-text: #ffffff,
+        exit-transform: none,
+        exit-size: 24px,
+        popup-bg: #ffffff,
+        popup-radius: 0,
+        popup-text: #303131,
+        popup-back-bg: #5fd0bb,
+        popup-back-text: #ffffff,
+        popup-back-border: 1px solid #5fd0bb,
+        popup-quit-bg: #eafbf7,
+        popup-quit-text: #4dd5bc,
+        popup-quit-border: 1px solid #4dd5bc,
+        gameover-bg: #303131,
+        result-bg: #303131,
+        result-text: #ffffff,
+        result-headline: #4dd5bc,
+        result-name-transform: uppercase,
+        result-btn-bg: rgba(134, 233, 214, 0.2),
+        result-btn-border: 1px solid #4dd5bc,
+        result-btn-text: #ffffff,
+        result-btn-radius: 0
+    ),
+    gaming: (
+        card-gap-24: 6px,
+        card-gap-36: 6px,
+        content-top-16: 40px,
+        content-gap-36: 20px,
+        card-shadow: 6px 6px 12px rgba(0, 0, 0, 0.25),
+        motif-w: 67%,
+        motif-h: 58%,
+        header-height: 102px,
+        content-width: 1219px,
+        bg: #2b4f60,
+        font: ('Orbitron', sans-serif),
+        text: #ffffff,
+        accent: #ed1b76,
+        "blue": #097fc5,
+        "orange": #ef6c00,
+        card-back: linear-gradient(to bottom left, #ed1b76 0%, #0a2835 154%),
+        card-front: #f4f4f4,
+        card-radius: 12px,
+        card-ratio: math.div(105, 120),
+        card-icon: transparent,
+        header-bg: rgba(253, 150, 201, 0.2),
+        header-radius: 10px,
+        header-padding: 24px,
+        score-bg: #ffffff,
+        score-radius: 8px,
+        exit-bg: rgba(237, 27, 118, 0.08),
+        exit-border: 2px solid #e71c4f,
+        exit-radius: 10px,
+        exit-text: #ffffff,
+        exit-transform: none,
+        exit-size: 20px,
+        popup-bg: #eef3f8,
+        popup-radius: 16px,
+        popup-text: #2b4f60,
+        popup-back-bg: #ed1b76,
+        popup-back-text: #ffffff,
+        popup-back-border: 2px solid #ed1b76,
+        popup-quit-bg: #ffffff,
+        popup-quit-text: #ed1b76,
+        popup-quit-border: 2px solid #ed1b76,
+        gameover-bg: #2b4f60,
+        result-bg: #2b4f60,
+        result-text: #ffffff,
+        result-headline: #ed1b76,
+        result-name-transform: none,
+        result-btn-bg: rgba(237, 27, 118, 0.08),
+        result-btn-border: 2px solid #e71c4f,
+        result-btn-text: #ffffff,
+        result-btn-radius: 10px
+    ),
+    da-projects: (
+        card-gap-24: 8px,
+        card-gap-36: 8px,
+        content-top-16: 10px,
+        content-gap-36: 20px,
+        card-shadow: 0 4px 8px rgba(0, 0, 0, 0.25),
+        motif-w: 58%,
+        motif-h: 70%,
+        header-height: 102px,
+        content-width: 1219px,
+        bg: #ffffff,
+        font: ('Figtree', sans-serif),
+        text: #1e7594,
+        accent: #1e7594,
+        "blue": #097fc5,
+        "orange": #ef6c00,
+        card-back: #1e7594,
+        card-front: #eef3f4,
+        card-radius: 13px,
+        card-ratio: 1.2,
+        card-icon: rgba(255, 255, 255, 0.3),
+        header-bg: #f0f3f4,
+        header-radius: 10px,
+        header-padding: 24px,
+        score-bg: #ffffff,
+        score-radius: 6px,
+        exit-bg: #bee6f3,
+        exit-border: 0,
+        exit-radius: 6px,
+        exit-text: #1e7594,
+        exit-transform: none,
+        exit-size: 20px,
+        popup-bg: #eef3f4,
+        popup-radius: 16px,
+        popup-text: #1e4f60,
+        popup-back-bg: #bee6f3,
+        popup-back-text: #1e7594,
+        popup-back-border: 0,
+        popup-quit-bg: #f58f7c,
+        popup-quit-text: #ffffff,
+        popup-quit-border: 0,
+        gameover-bg: #1e7594,
+        result-bg: #1e7594,
+        result-text: #ffffff,
+        result-headline: #f25d4d,
+        result-name-transform: none,
+        result-btn-bg: #bee6f3,
+        result-btn-border: 0,
+        result-btn-text: #1e7594,
+        result-btn-radius: 6px
+    ),
+    foods: (
+        card-gap-24: 8px,
+        card-gap-36: 6px,
+        content-top-16: 10px,
+        content-gap-36: 20px,
+        card-shadow: 0 4px 8px rgba(0, 0, 0, 0.25),
+        motif-w: 66%,
+        motif-h: 66%,
+        header-height: 102px,
+        content-width: 1219px,
+        bg: #ffffff,
+        font: ('Klee One', cursive),
+        text: #a45212,
+        accent: #f3832d,
+        "blue": #097fc5,
+        "orange": #ef6c00,
+        card-back: #f3832d,
+        card-front: #f6ebe1,
+        card-radius: 0,
+        card-ratio: math.div(122, 120),
+        card-icon: rgba(255, 255, 255, 0.3),
+        header-bg: #f0e5d9,
+        header-radius: 10px,
+        header-padding: 24px,
+        score-bg: #ffffff,
+        score-radius: 10px,
+        exit-bg: #fff9f2,
+        exit-border: 3px solid #f3832d,
+        exit-radius: 10px,
+        exit-text: #f3832d,
+        exit-transform: uppercase,
+        exit-size: 20px,
+        popup-bg: #f6f6f6,
+        popup-radius: 16px,
+        popup-text: #a45212,
+        popup-back-bg: #ffa845,
+        popup-back-text: #ffffff,
+        popup-back-border: 2px solid #ffa845,
+        popup-quit-bg: #ffffff,
+        popup-quit-text: #f3832d,
+        popup-quit-border: 2px solid #f3832d,
+        gameover-bg: #f3832d,
+        result-bg: #f6f6f6,
+        result-text: #a45212,
+        result-headline: #f3832d,
+        result-name-transform: none,
+        result-btn-bg: #f3832d,
+        result-btn-border: 0,
+        result-btn-text: #ffffff,
+        result-btn-radius: 4px
+    )
+);
+
+// ========================================
+// Hintergrund der Vorschau auf der Settings-Seite
+// ========================================
+
+$preview-backgrounds: (
+    gaming: linear-gradient(160deg, #2b4f60, #1e7594),
+    da-projects: #c5e6f3,
+    foods: #ece3d9
+);
