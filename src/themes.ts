@@ -30,9 +30,9 @@ export const THEMES: ThemeConfig[] = [
     label: 'Code vibes theme',
     motifs: getCardImages('code-vibes'),
     previewIndex: 15,
-    homeButtonLabel: 'Home',
+    homeButtonLabel: 'Back to start',
     backButtonLabel: 'Back to game',
-    quitButtonLabel: 'Quit game'
+    quitButtonLabel: 'Exit game'
   },
   {
     name: 'gaming',
@@ -40,8 +40,8 @@ export const THEMES: ThemeConfig[] = [
     motifs: getCardImages('gaming'),
     previewIndex: 0,
     homeButtonLabel: 'Home',
-    backButtonLabel: 'Back to game',
-    quitButtonLabel: 'Quit game'
+    backButtonLabel: 'No, back to game',
+    quitButtonLabel: 'Yes, quit game'
   },
   {
     name: 'da-projects',
@@ -50,7 +50,7 @@ export const THEMES: ThemeConfig[] = [
     previewIndex: 16,
     homeButtonLabel: 'Home',
     backButtonLabel: 'Back to game',
-    quitButtonLabel: 'Quit game'
+    quitButtonLabel: 'Exit game'
   },
   {
     name: 'foods',
@@ -58,8 +58,8 @@ export const THEMES: ThemeConfig[] = [
     motifs: getCardImages('foods'),
     previewIndex: 15,
     homeButtonLabel: 'Home',
-    backButtonLabel: 'Back to game',
-    quitButtonLabel: 'Quit game'
+    backButtonLabel: 'No, back to game',
+    quitButtonLabel: 'Exit game'
   }
 ];
 
