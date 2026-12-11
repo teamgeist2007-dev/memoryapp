@@ -24,6 +24,14 @@
         &:hover {
             transform: translateY(-3px);
             box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+
+            .btn__controller-normal {
+                opacity: 0;
+            }
+
+            .btn__controller-animated {
+                opacity: 1;
+            }
         }
     }
 
@@ -49,14 +57,13 @@
     &__controller-normal {
         width: 44px;
         height: auto;
-        animation: controller-normal 1.4s step-end infinite;
+        opacity: 1;
     }
 
     &__controller-animated {
         width: 51px;
         height: auto;
         opacity: 0;
-        animation: controller-animated 1.4s step-end infinite;
     }
 
     // Play-Schriftzug
@@ -142,45 +149,5 @@
         font-weight: 700;
         font-size: abs.px-to-rem(22);
         @include abs.hover-lift;
-    }
-}
-
-// ========================================
-// Controller-Animation
-// ========================================
-
-@keyframes controller-normal {
-    0%, 100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
-}
-
-@keyframes controller-animated {
-    0%, 100% {
-        opacity: 0;
-    }
-
-    50% {
-        opacity: 1;
-    }
-}
-
-// ========================================
-// Reduzierte Bewegung
-// ========================================
-
-@media (prefers-reduced-motion: reduce) {
-    .btn__controller-normal {
-        animation: none;
-        opacity: 1;
-    }
-
-    .btn__controller-animated {
-        animation: none;
-        opacity: 0;
     }
 }
