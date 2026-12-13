@@ -47,7 +47,7 @@
     &__text {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
         animation: result-in 0.6s ease-out;
     }
 
@@ -100,8 +100,8 @@
     }
 
     &__scale {
-        width: 340px;
-        height: 272px;
+        width: 339.42px;
+        height: 272.08px;
         max-width: 80vw;
         background: var(--result-headline);
         mask-image: url('/img/scale.png');
@@ -109,6 +109,8 @@
 
     &__trophy {
         width: 288px;
+        height: 344px;
+        object-fit: contain;
         max-width: 70vw;
         filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.25));
         animation: result-pop 0.6s ease-out 0.2s backwards;
@@ -116,152 +118,16 @@
 
     &__confetti {
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 200px;
+        top: -32px;
+        left: 50%;
+        width: min(1233.92px, 100%);
+        translate: -50% 0;
+        height: 358.88px;
         background-image: url('/img/confetti.png');
-        background-repeat: repeat-x;
+        background-repeat: no-repeat;
         background-position: center top;
-        background-size: auto 100%;
+        background-size: 100% 100%;
         animation: confetti-fall 1.2s ease-out;
         pointer-events: none;
-    }
-}
-
-// ========================================
-// Code vibes
-// ========================================
-
-.theme-code-vibes {
-    &.result--game-over {
-        gap: 124px;
-    }
-
-    .result__headline {
-        font-weight: 700;
-        letter-spacing: 0;
-        text-shadow: -7px 0 8px rgba(77, 213, 188, 0.5);
-    }
-
-    &.result--game-over .result__headline {
-        text-transform: none;
-    }
-
-    .result__subline {
-        font-size: abs.px-to-rem(40);
-    }
-
-    .result__final-title {
-        font-weight: 400;
-        font-size: abs.px-to-rem(26);
-        letter-spacing: 0;
-    }
-
-    .result__final-score .score {
-        gap: 32px;
-    }
-
-    .result__name--blue {
-        color: #2bb1ff;
-    }
-
-    .result__name--orange {
-        color: #f58e39;
-    }
-}
-
-// ========================================
-// Gaming
-// ========================================
-
-.theme-gaming {
-    .result__text {
-        gap: 8px;
-    }
-
-    .result__name--blue {
-        color: #2bb1ff;
-    }
-}
-
-// ========================================
-// DA Projects
-// ========================================
-
-.theme-da-projects {
-    .result__headline {
-        font-weight: 800;
-        letter-spacing: 0;
-    }
-
-    .result__name {
-        color: abs.c(white);
-    }
-
-    .result__visual {
-        filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);
-    }
-}
-
-// ========================================
-// Foods
-// ========================================
-
-.theme-foods {
-    &.result--game-over {
-        --result-headline: #ffffff;
-        --result-text: #ffffff;
-    }
-
-    .result__headline {
-        font-weight: 400;
-        letter-spacing: 0.02em;
-    }
-
-    .result__name {
-        color: var(--result-text);
-        font-weight: 400;
-    }
-
-    .result__visual {
-        padding: 24px;
-        background: #f6e3d2;
-        box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.12);
-    }
-
-    .result__pawn {
-        width: 140px;
-        height: 175px;
-    }
-
-    .result__scale {
-        width: 200px;
-        height: 160px;
-    }
-}
-
-// ========================================
-// Animationen
-// ========================================
-
-@keyframes result-in {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-}
-
-@keyframes result-pop {
-    from {
-        opacity: 0;
-        transform: scale(0.5);
-    }
-}
-
-@keyframes confetti-fall {
-    from {
-        transform: translateY(-100%);
-        opacity: 0;
     }
 }

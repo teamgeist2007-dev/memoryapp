@@ -15,13 +15,13 @@ export interface GameSettings {
 // ========================================
 
 export interface ThemeConfig {
-  name: ThemeName,
-  label: string,
-  motifs: string[],
-  previewIndex: number,
-  homeButtonLabel: string,
-  backButtonLabel: string,
-  quitButtonLabel: string
+  readonly name: ThemeName,
+  readonly label: string,
+  readonly motifs: string[],
+  readonly previewIndex: number,
+  readonly homeButtonLabel: string,
+  readonly backButtonLabel: string,
+  readonly quitButtonLabel: string
 }
 
 // ========================================
@@ -29,9 +29,9 @@ export interface ThemeConfig {
 // ========================================
 
 export interface Card {
-  id: number,
-  pairId: number,
-  motif: string,
+  readonly id: number,
+  readonly pairId: number,
+  readonly motif: string,
   isFlipped: boolean,
   isMatched: boolean
 }
@@ -41,9 +41,9 @@ export interface Card {
 // ========================================
 
 export interface GameState {
-  theme: ThemeConfig,
-  cards: Card[],
-  scores: Record<PlayerColor, number>,
+  readonly theme: ThemeConfig,
+  readonly cards: Card[],
+  readonly scores: Record<PlayerColor, number>,
   currentPlayer: PlayerColor,
   openCards: Card[],
   isLocked: boolean

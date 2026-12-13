@@ -1,5 +1,5 @@
 import '../scss/main.scss';
-import type { BoardSize, PlayerColor, ThemeName } from './types';
+import { THEMES, PLAYERS, BOARD_SIZES } from './themes';
 import type { GameSettings, GameState } from './interfaces';
 import { getDrawTemplate, getGameOverTemplate, getHomeTemplate, getPreviewTemplate, getSettingsTemplate, getSummaryTemplate, getWinnerTemplate } from './templates';
 import { getWinner, startGame } from './game';
@@ -10,7 +10,7 @@ import { getWinner, startGame } from './game';
 
 const GAME_OVER_DURATION = 1500;
 
-const APP = document.getElementById('app') as HTMLElement;
+const APP = document.getElementById('app');
 
 const SETTINGS: GameSettings = {
   theme: null,
@@ -26,9 +26,10 @@ const SETTINGS: GameSettings = {
  * Zeigt die Startseite und verbindet den Play-Button.
  */
 function renderHome(): void {
+  if (!APP) return;
   APP.innerHTML = getHomeTemplate();
-  const playButton = document.getElementById('play-btn') as HTMLButtonElement;
-  playButton.addEventListener('click', renderSettings);
+  const playButton = document.getElementById('play-btn');
+  if (playButton instanceof HTMLButtonElement) playButton.addEventListener('click', renderSettings);
 }
 
 // ========================================
@@ -39,9 +40,10 @@ function renderHome(): void {
  * Zeigt die Settings-Seite und verbindet das Formular.
  */
 function renderSettings(): void {
+  if (!APP) return;
   APP.innerHTML = getSettingsTemplate(SETTINGS);
-  const form = document.getElementById('settings-form') as HTMLFormElement;
-  form.addEventListener('change', handleSettingsChange);
+  const form = document.getElementById('settings-form');
+  if (form instanceof HTMLFormElement) form.addEventListener('change', handleSettingsChange);
   connectStartButton();
 }
 
@@ -49,7 +51,8 @@ function renderSettings(): void {
  * Speichert die geänderte Option und aktualisiert Vorschau und Leiste.
  */
 function handleSettingsChange(event: Event): void {
-  const input = event.target as HTMLInputElement;
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement)) return;
   saveSetting(input.name, input.value);
   if (input.name === 'theme') updatePreview();
   updateSummary();
@@ -59,24 +62,28 @@ function handleSettingsChange(event: Event): void {
  * Schreibt einen Wert in das Settings-Objekt.
  */
 function saveSetting(name: string, value: string): void {
-  if (name === 'theme') SETTINGS.theme = value as ThemeName;
-  if (name === 'player') SETTINGS.player = value as PlayerColor;
-  if (name === 'boardSize') SETTINGS.boardSize = Number(value) as BoardSize;
+  const theme = THEMES.find((theme) => theme.name === value);
+  const player = PLAYERS.find((player) => player.value === value);
+  const size = BOARD_SIZES.find((size) => size === Number(value));
+  if (name === 'theme' && theme) SETTINGS.theme = theme.name;
+  if (name === 'player' && player) SETTINGS.player = player.value;
+  if (name === 'boardSize' && size !== undefined) SETTINGS.boardSize = size;
 }
 
 /**
  * Zeichnet die Theme-Vorschau neu.
  */
 function updatePreview(): void {
-  const wrapper = document.getElementById('preview-wrapper') as HTMLElement;
-  wrapper.innerHTML = getPreviewTemplate(SETTINGS);
+  const wrapper = document.getElementById('preview-wrapper');
+  if (wrapper) wrapper.innerHTML = getPreviewTemplate(SETTINGS);
 }
 
 /**
  * Zeichnet die Leiste neu und verbindet den Start-Button wieder.
  */
 function updateSummary(): void {
-  const summary = document.getElementById('summary') as HTMLElement;
+  const summary = document.getElementById('summary');
+  if (!summary) return;
   summary.innerHTML = getSummaryTemplate(SETTINGS);
   connectStartButton();
 }
@@ -85,8 +92,8 @@ function updateSummary(): void {
  * Verbindet den Start-Button mit dem Spielstart.
  */
 function connectStartButton(): void {
-  const startButton = document.getElementById('start-btn') as HTMLButtonElement;
-  startButton.addEventListener('click', renderGame);
+  const startButton = document.getElementById('start-btn');
+  if (startButton instanceof HTMLButtonElement) startButton.addEventListener('click', renderGame);
 }
 
 // ========================================
@@ -97,6 +104,7 @@ function connectStartButton(): void {
  * Startet ein neues Spiel mit den gewählten Einstellungen.
  */
 function renderGame(): void {
+  if (!APP) return;
   startGame(APP, SETTINGS, renderHome, renderGameOver);
 }
 
@@ -104,6 +112,7 @@ function renderGame(): void {
  * Zeigt den Endstand und danach das Ergebnis.
  */
 function renderGameOver(state: GameState): void {
+  if (!APP) return;
   APP.innerHTML = getGameOverTemplate(state);
   setTimeout(() => renderResult(state), GAME_OVER_DURATION);
 }
@@ -112,10 +121,11 @@ function renderGameOver(state: GameState): void {
  * Zeigt die Gewinner- oder Unentschieden-Seite.
  */
 function renderResult(state: GameState): void {
+  if (!APP) return;
   const winner = getWinner(state.scores);
   APP.innerHTML = winner ? getWinnerTemplate(state.theme, winner) : getDrawTemplate(state.theme);
-  const homeButton = document.getElementById('home-btn') as HTMLButtonElement;
-  homeButton.addEventListener('click', renderHome);
+  const homeButton = document.getElementById('home-btn');
+  if (homeButton instanceof HTMLButtonElement) homeButton.addEventListener('click', renderHome);
 }
 
 renderHome();
