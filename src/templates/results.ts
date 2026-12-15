@@ -3,7 +3,10 @@ import type { GameState, ThemeConfig } from '../interfaces';
 import { getScoreTemplate } from './board';
 
 /**
- * Baut die Game-over-Seite mit dem Endstand.
+ * Builds the game-over screen with the final score.
+ *
+ * @param state - The current game state.
+ * @returns The generated HTML markup.
  */
 export function getGameOverTemplate(state: GameState): string {
   return `
@@ -17,7 +20,11 @@ export function getGameOverTemplate(state: GameState): string {
 }
 
 /**
- * Baut das Bild des Gewinners (Pokal oder Figur).
+ * Builds the winner image (trophy or pawn).
+ *
+ * @param theme - The winning theme configuration.
+ * @param winner - The color of the winning player.
+ * @returns The generated HTML markup.
  */
 function getWinnerVisualTemplate(theme: ThemeConfig, winner: PlayerColor): string {
   if (theme.name === 'gaming') {
@@ -30,7 +37,11 @@ function getWinnerVisualTemplate(theme: ThemeConfig, winner: PlayerColor): strin
 }
 
 /**
- * Baut die Gewinner-Seite.
+ * Builds the winner screen.
+ *
+ * @param theme - The theme configuration for the result screen.
+ * @param winner - The color of the winning player.
+ * @returns The generated HTML markup.
  */
 export function getWinnerTemplate(theme: ThemeConfig, winner: PlayerColor): string {
   const name = winner === 'blue' ? 'Blue Player' : 'Orange Player';
@@ -48,7 +59,10 @@ export function getWinnerTemplate(theme: ThemeConfig, winner: PlayerColor): stri
 }
 
 /**
- * Baut die Unentschieden-Seite.
+ * Builds the draw screen.
+ *
+ * @param theme - The theme configuration for the draw screen.
+ * @returns The generated HTML markup.
  */
 export function getDrawTemplate(theme: ThemeConfig): string {
   return `

@@ -17,7 +17,12 @@ let flipBackTimer: ReturnType<typeof setTimeout> | undefined;
 let gameOverTimer: ReturnType<typeof setTimeout> | undefined;
 
 /**
- * Startet ein neues Spiel und zeigt das Spielfeld.
+ * Starts a new game and displays the board.
+ *
+ * @param app - The application container.
+ * @param settings - The selected game settings.
+ * @param exitHandler - Callback invoked when the player leaves the game.
+ * @param finishHandler - Callback receiving the completed game state.
  */
 export function startGame(
   app: HTMLElement,
@@ -38,9 +43,7 @@ export function startGame(
   connectGameEvents();
 }
 
-/**
- * Verbindet die Elemente des Spiels mit ihren Events.
- */
+/** Connects the game elements to their events. */
 function connectGameEvents(): void {
   const board = document.getElementById('board');
 
@@ -55,7 +58,9 @@ function connectGameEvents(): void {
 }
 
 /**
- * Findet die geklickte Karte und dreht sie um.
+ * Finds the clicked card and flips it.
+ *
+ * @param event - The event triggered by the user.
  */
 function handleBoardClick(event: Event): void {
   if (!(event.target instanceof Element)) return;
@@ -73,9 +78,7 @@ function handleBoardClick(event: Event): void {
   if (state.openCards.length === CARDS_PER_TURN) checkOpenCards();
 }
 
-/**
- * Vergleicht die beiden offenen Karten.
- */
+/** Compares the two open cards. */
 function checkOpenCards(): void {
   const [first, second] = state.openCards;
 
@@ -91,7 +94,10 @@ function checkOpenCards(): void {
 }
 
 /**
- * Markiert ein gefundenes Paar und vergibt einen Punkt.
+ * Marks a matched pair and awards a point.
+ *
+ * @param first - The first matching card.
+ * @param second - The second matching card.
  */
 function handlePair(first: Card, second: Card): void {
   [first, second].forEach(markMatched);
@@ -105,9 +111,7 @@ function handlePair(first: Card, second: Card): void {
   }
 }
 
-/**
- * Beendet alle laufenden Spiel-Timer.
- */
+/** Clears all active game timers. */
 function clearGameTimers(): void {
   clearTimeout(flipBackTimer);
   clearTimeout(gameOverTimer);
@@ -116,17 +120,13 @@ function clearGameTimers(): void {
   gameOverTimer = undefined;
 }
 
-/**
- * Verlässt das laufende Spiel.
- */
+/** Exits the current game. */
 function exitGame(): void {
   clearGameTimers();
   onExit();
 }
 
-/**
- * Beendet das Spiel und zeigt das Ergebnis.
- */
+/** Finishes the game and displays the result. */
 function finishGame(): void {
   clearGameTimers();
   onFinish(state);

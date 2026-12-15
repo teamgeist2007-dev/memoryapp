@@ -5,10 +5,16 @@ import { getDrawTemplate, getGameOverTemplate, getHomeTemplate, getPreviewTempla
 import { getWinner, startGame } from './game';
 
 // ========================================
-// Grundwerte
+// Base values
 // ========================================
 
 const GAME_OVER_DURATION = 1500;
+
+declare global {
+  interface Window {
+    init: () => void;
+  }
+}
 
 const APP = document.getElementById('app');
 
@@ -19,12 +25,10 @@ const SETTINGS: GameSettings = {
 };
 
 // ========================================
-// Startseite
+// Home screen
 // ========================================
 
-/**
- * Zeigt die Startseite und verbindet den Play-Button.
- */
+/** Displays the home screen and connects the Play button. */
 function renderHome(): void {
   if (!APP) return;
   APP.innerHTML = getHomeTemplate();
@@ -33,12 +37,10 @@ function renderHome(): void {
 }
 
 // ========================================
-// Settings-Seite
+// Settings screen
 // ========================================
 
-/**
- * Zeigt die Settings-Seite und verbindet das Formular.
- */
+/** Displays the settings screen and connects the form. */
 function renderSettings(): void {
   if (!APP) return;
   APP.innerHTML = getSettingsTemplate(SETTINGS);
@@ -48,7 +50,9 @@ function renderSettings(): void {
 }
 
 /**
- * Speichert die geänderte Option und aktualisiert Vorschau und Leiste.
+ * Saves the changed option and updates the preview and summary.
+ *
+ * @param event - The event triggered by the user.
  */
 function handleSettingsChange(event: Event): void {
   const input = event.target;
@@ -59,7 +63,10 @@ function handleSettingsChange(event: Event): void {
 }
 
 /**
- * Schreibt einen Wert in das Settings-Objekt.
+ * Writes a value to the settings object.
+ *
+ * @param name - The radio group name to update.
+ * @param value - The selected radio option value.
  */
 function saveSetting(name: string, value: string): void {
   const theme = THEMES.find((theme) => theme.name === value);
@@ -70,17 +77,13 @@ function saveSetting(name: string, value: string): void {
   if (name === 'boardSize' && size !== undefined) SETTINGS.boardSize = size;
 }
 
-/**
- * Zeichnet die Theme-Vorschau neu.
- */
+/** Renders the theme preview again. */
 function updatePreview(): void {
   const wrapper = document.getElementById('preview-wrapper');
   if (wrapper) wrapper.innerHTML = getPreviewTemplate(SETTINGS);
 }
 
-/**
- * Zeichnet die Leiste neu und verbindet den Start-Button wieder.
- */
+/** Renders the summary again and reconnects the Start button. */
 function updateSummary(): void {
   const summary = document.getElementById('summary');
   if (!summary) return;
@@ -88,28 +91,26 @@ function updateSummary(): void {
   connectStartButton();
 }
 
-/**
- * Verbindet den Start-Button mit dem Spielstart.
- */
+/** Connects the Start button to the game start. */
 function connectStartButton(): void {
   const startButton = document.getElementById('start-btn');
   if (startButton instanceof HTMLButtonElement) startButton.addEventListener('click', renderGame);
 }
 
 // ========================================
-// Spiel und Ergebnis
+// Game and results
 // ========================================
 
-/**
- * Startet ein neues Spiel mit den gewählten Einstellungen.
- */
+/** Starts a new game with the selected settings. */
 function renderGame(): void {
   if (!APP) return;
   startGame(APP, SETTINGS, renderHome, renderGameOver);
 }
 
 /**
- * Zeigt den Endstand und danach das Ergebnis.
+ * Displays the final score and then the result.
+ *
+ * @param state - The current game state.
  */
 function renderGameOver(state: GameState): void {
   if (!APP) return;
@@ -118,7 +119,9 @@ function renderGameOver(state: GameState): void {
 }
 
 /**
- * Zeigt die Gewinner- oder Unentschieden-Seite.
+ * Displays the winner or draw screen.
+ *
+ * @param state - The current game state.
  */
 function renderResult(state: GameState): void {
   if (!APP) return;
@@ -128,4 +131,9 @@ function renderResult(state: GameState): void {
   if (homeButton instanceof HTMLButtonElement) homeButton.addEventListener('click', renderHome);
 }
 
-renderHome();
+/** Initializes the application after the page has loaded. */
+function init(): void {
+  renderHome();
+}
+
+window.init = init;
